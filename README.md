@@ -10,11 +10,17 @@ item add "Draft roadmap"
 item add --type 1on1 --report alex "Discuss promotion packet"
 item list
 item complete 1
-item relay 2
+item relay 2 --outcome "Owner assigned"
+item follow-up 2 "Send the project brief"
+item edit 1 --text "Draft revised roadmap" --due 2026-05-10
+item list --due overdue
+item search roadmap --type todo
+item reopen 1
 item list --closed
 item archive 1
 item list --archived
 item search roadmap --closed --archived
+item unarchive 1
 ```
 
 ## Behavior
@@ -24,7 +30,11 @@ item search roadmap --closed --archived
 - `--archived` includes archived items.
 - `complete` only works for `todo`.
 - `relay` only works for `1on1`.
+- `follow-up` adds a todo linked to an already-relayed `1on1` item.
 - `add --type 1on1` requires `--report`.
+- Due dates use `YYYY-MM-DD`; `list` and `search` accept `--due today` or `--due overdue`.
+- `edit` can update text, a 1on1 report, or a due date; use `--clear-due` to remove a due date.
+- `reopen` restores a completed or relayed item to open; `unarchive` restores an archived item.
 
 Data is stored at `~/.todotool/items.db`.
 
